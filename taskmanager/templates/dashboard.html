@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Task Manager Dashboard</h1>
+
+<h2>Welcome {{ session["username"] }}</h2>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="task"
+        placeholder="Enter New Task"
+        required>
+
+    <button type="submit">
+        Add Task
+    </button>
+
+</form>
+
+<br>
+
+<h3>Your Tasks</h3>
+
+<table border="1" align="center" cellpadding="10">
+
+    <tr>
+        <th>Task</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for task in tasks %}
+
+    <tr>
+
+        <td>{{ task[1] }}</td>
+
+        <td>
+            <a href="/edit/{{ task[0] }}">Edit</a>
+        </td>
+
+        <td>
+            <a href="/delete/{{ task[0] }}">Delete</a>
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br><br>
+
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+</body>
+</html>
